@@ -99,7 +99,7 @@ onMounted(() => {
   el.volume = volume.value
   playing.value = !el.paused
   /* The film is 1080p and software-decoded; playing it while the cover is off
-     screen (reading sections 02-07) costs a frame budget on every scroll. It is
+     screen (reading sections 02-10) costs a frame budget on every scroll. It is
      paused as soon as it leaves the viewport and resumed only if the reader had
      not stopped it. */
   visibility = new IntersectionObserver(([entry]) => {

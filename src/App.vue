@@ -25,6 +25,7 @@ const PipelineSection = defineAsyncComponent(() => import('@/sections/PipelineSe
 const CommunitySection = defineAsyncComponent(() => import('@/sections/CommunitySection.vue'))
 const CiteSection = defineAsyncComponent(() => import('@/sections/CiteSection.vue'))
 const ReleaseSection = defineAsyncComponent(() => import('@/sections/ReleaseSection.vue'))
+const UsageSection = defineAsyncComponent(() => import('@/sections/UsageSection.vue'))
 </script>
 
 <template>
@@ -48,7 +49,9 @@ const ReleaseSection = defineAsyncComponent(() => import('@/sections/ReleaseSect
     <ReleaseSection />
     <!-- 08: the collaborator wall -->
     <CommunitySection />
-    <!-- 09: the citation, on its own -->
+    <!-- 09: downloads and the datasets that make them up -->
+    <UsageSection />
+    <!-- 10: the citation, on its own -->
     <CiteSection />
   </main>
 

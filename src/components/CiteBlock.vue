@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * The citation entry — the body of chapter 09.
+ * The citation entry — the body of chapter 10.
  *
  * It used to open the footer, then closed the community chapter; it now has its
  * own section, so the block carries only a mono label and the copy control — the

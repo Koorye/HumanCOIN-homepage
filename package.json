@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "downloads:sync": "node scripts/fetch_downloads.mjs",
     "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "deploy": "npm run build && gh-pages -d dist -b gh-pages --dotfiles -m \"deploy: $(date -u +%Y-%m-%dT%H:%M:%SZ)\"",

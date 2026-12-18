@@ -20,7 +20,7 @@ export interface NavChild {
 }
 export interface NavItem {
   id: string
-  /** Section number; the unnumbered entries (abstract, cite, …) omit it. */
+  /** Section number; the unnumbered entries (abstract, …) omit it. */
   num?: string
   label: Bi
   /** Blocks inside the section that are worth jumping to directly. */
@@ -56,8 +56,8 @@ export const NAV: NavItem[] = [
   },
   { id: 'release', num: '07', label: { en: 'Release and start', zh: '发布与开始' } },
   { id: 'community', num: '08', label: { en: 'Community', zh: '生态' } },
-  { id: 'cite', num: '09', label: { en: 'Cite', zh: '引用' } },
-  { id: 'license', label: { en: 'License', zh: '许可' } },
+  { id: 'usage', num: '09', label: { en: 'Usage', zh: '使用' } },
+  { id: 'cite', num: '10', label: { en: 'Cite', zh: '引用' } },
 ]
 
 /**
@@ -230,6 +230,24 @@ export const NOTES: Record<string, Note[]> = {
       gloss: {
         en: 'What the install adds: read episodes in place, fetch only the ones you need, preview before downloading.',
         zh: '安装带来的东西：就地读取片段、只取所需的那几段、下载前先预览。',
+      },
+    },
+  ],
+  /* Chapter 09 reads the public counters, so its two notes gloss the units
+     those counters use: what "cumulative" adds up, and what a repository is. */
+  usage: [
+    {
+      term: { en: 'Cumulative', zh: '累计' },
+      gloss: {
+        en: 'A running total from release to the snapshot date. The curve sums the two hubs’ counters; the ranking uses the same count for one dataset.',
+        zh: '从发布到快照日的累计值。曲线把两个平台的计数相加；榜单对单个数据集使用同一口径的计数。',
+      },
+    },
+    {
+      term: { en: 'Repository', zh: '数据集仓库' },
+      gloss: {
+        en: 'The unit both hubs expose: one released dataset name, holding its own episodes, metadata and sensor streams.',
+        zh: '两个平台共同使用的单位：一个已发布的数据集名称，内含自己的片段、元数据与传感器流。',
       },
     },
   ],
@@ -1243,6 +1261,24 @@ export const RELEASE = {
   },
 } as const
 
+/**
+ * Chapter 09 — the public counters, read honestly.
+ *
+ * There is no affiliation map and no list of documented research use yet, so
+ * the chapter says only what the two hubs count: cumulative downloads and the
+ * repositories that make them up. The date stamp travels with the snapshot, so
+ * the section cannot quietly grow old.
+ */
+export const USAGE = {
+  num: '09',
+  kicker: { en: 'Usage', zh: '使用' },
+  title: { en: 'It starts with a download.', zh: '使用，从一次下载开始。' },
+  lead: {
+    en: 'Nothing in the panels is inferred. The curve adds the cumulative counts that Hugging Face and ModelScope report for every released repository; the lists below take the most-downloaded datasets of each tier. The bars share one scale across tiers, so a shorter line is a smaller count, not just a lower rank. A download is not a reader, but it is the first literal trace of use; the figures here are a dated snapshot, not a live stream.',
+    zh: '图中的数字没有推断成分：曲线累加 Hugging Face 与 ModelScope 为每个已发布仓库报告的累计下载量；下方按层级列出各层下载量最高的数据集。所有层级的条形共用同一比例，线更短意味着下载量更少，而不只是排名更靠后。一次下载不等于一位读者，但它是使用留下的第一道、也最直接的痕迹；这里给出的是带日期的快照，不是实时流。',
+  },
+} as const
+
 export const COMMUNITY = {
   num: '08',
   kicker: { en: 'Community', zh: '生态' },
@@ -1254,13 +1290,13 @@ export const COMMUNITY = {
 } as const
 
 /**
- * Chapter 09 — the citation, on its own.
+ * Chapter 10 — the citation, on its own.
  *
  * It used to close the community chapter; the wall and the entry are separate
  * things, so they now get separate numbers and separate contents lines.
  */
 export const CITE = {
-  num: '09',
+  num: '10',
   kicker: { en: 'Citation', zh: '引用' },
   title: { en: 'One entry for 12,500 hours.', zh: '一条记录，12,500 小时。' },
   aside: {

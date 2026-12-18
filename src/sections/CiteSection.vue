@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * Chapter 09 — the citation.
+ * Chapter 10 — the citation.
  *
  * The record used to close the community chapter; the wall and the entry are
  * different things, so they now stand as two sections with two numbers and two

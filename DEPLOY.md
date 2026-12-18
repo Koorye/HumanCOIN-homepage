@@ -30,6 +30,20 @@ npm run deploy:flagopen                   # 发布站点
 git push flagopen main:homepage           # 同步源码分支
 ```
 
+## 使用统计快照
+
+Usage 章节的两张图读取 `src/data/downloads.json`，数据来自 HumanCOIN Stats
+（`http://62.234.81.53:8100`，接口文档见 `/docs`）。API 是 http 且不返回 CORS 头，
+页面不在浏览器里直接请求；发布前先刷新快照：
+
+```bash
+npm run downloads:sync              # 默认 365 天曲线 + 每层下载量 Top 3
+npm run downloads:sync -- 90        # 只取最近 90 天
+```
+
+脚本是 `scripts/fetch_downloads.mjs`，可用 `HUMANCOIN_STATS_API` 覆盖服务地址。
+快照里的 `asOf` 会显示在章节标题下；更新后连同 `downloads.json` 一起提交再部署。
+
 ## 为什么不用 `gh-pages` 这个 npm 包
 
 `FlagOpen/HumanCOIN` 根目录的 `.gitignore` 里有：

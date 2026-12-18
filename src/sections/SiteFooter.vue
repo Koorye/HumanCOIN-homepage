@@ -2,7 +2,7 @@
 /**
  * The page's closing matter: licence, data statement, contact.
  *
- * The citation that used to open this footer now closes chapter 08, under the
+ * The citation that used to open this footer now closes chapter 10, under the
  * wall it credits; what is left here is the legal and contact record, plus the
  * way back to the top.
  */
